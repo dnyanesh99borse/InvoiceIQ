@@ -1,0 +1,23 @@
+# Large data and database files
+data/
+*.db
+**/inventory.db
+freight_cost_prediction/inventory.db
+
+# Python cache files
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Jupyter checkpoint files
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE files
+.vscode/
+.idea/

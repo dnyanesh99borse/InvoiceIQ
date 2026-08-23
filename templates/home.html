@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Home | AI Invoice Intelligence Portal{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block page_subheading %}Predict freight costs and review vendor invoices with Machine Learning{% endblock %}
+
+{% block content %}
+<section class="hero-banner mb-4">
+  <div class="hero-content">
+    <h2 class="hero-title">AI-Driven Freight Cost Prediction &amp; Vendor Invoice Intelligence Portal</h2>
+    <p class="hero-desc">
+      Predict freight costs and identify invoices that require manual approval using Machine Learning.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('freight') }}" class="btn btn-primary-soft">
+        <i class="bi bi-truck me-2"></i>Freight Cost Prediction
+      </a>
+      <a href="{{ url_for('invoice') }}" class="btn btn-outline-light-soft">
+        <i class="bi bi-receipt-cutoff me-2"></i>Invoice Approval
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="orbit orbit-1"></div>
+    <div class="orbit orbit-2"></div>
+    <div class="hero-stat-float">
+      <span>2</span>
+      <small>ML Modules</small>
+    </div>
+  </div>
+</section>
+
+<section class="mb-4" id="model-selection">
+  <div class="section-header">
+    <h3>Model Selection</h3>
+    <p>Choose a prediction workflow for your logistics use case.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <a href="{{ url_for('freight') }}" class="module-card module-freight">
+        <div class="module-icon"><i class="bi bi-truck"></i></div>
+        <h4>Freight Cost Prediction</h4>
+        <p>Estimate freight cost instantly from the vendor invoice amount to support budgeting and planning.</p>
+        <span class="module-cta">Open Module <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="{{ url_for('invoice') }}" class="module-card module-invoice">
+        <div class="module-icon"><i class="bi bi-clipboard-check"></i></div>
+        <h4>Invoice Manual Approval</h4>
+        <p>Identify invoices that may need manual review before payment to reduce risk and errors.</p>
+        <span class="module-cta">Open Module <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="mb-4" id="business-impact">
+  <div class="section-header">
+    <h3>Business Impact</h3>
+    <p>How this portal supports finance and logistics operations.</p>
+  </div>
+  <div class="row g-3 g-md-4 align-items-stretch">
+    <div class="col-md-4 d-flex">
+      <div class="impact-card">
+        <div class="impact-icon"><i class="bi bi-lightning-charge"></i></div>
+        <h4>Faster Freight Estimates</h4>
+        <p>Instant freight cost estimates from invoice amount for budgeting and vendor negotiations.</p>
+      </div>
+    </div>
+    <div class="col-md-4 d-flex">
+      <div class="impact-card">
+        <div class="impact-icon"><i class="bi bi-shield-check"></i></div>
+        <h4>Risk-Based Review</h4>
+        <p>Automatically surface invoices with quantity or dollar mismatches for manual approval.</p>
+      </div>
+    </div>
+    <div class="col-md-4 d-flex">
+      <div class="impact-card">
+        <div class="impact-icon"><i class="bi bi-cash-coin"></i></div>
+        <h4>Reduced Leakage</h4>
+        <p>Catch invoice anomalies before payment to reduce overpayment and freight cost leakage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-4" id="how-it-works">
+  <div class="section-header">
+    <h3>How It Works</h3>
+    <p>A compact workflow from input to decision.</p>
+  </div>
+
+  <div class="how-workflow">
+    <div class="row g-2 align-items-stretch justify-content-center">
+      <div class="col-6 col-md">
+        <div class="how-card h-100">
+          <div class="how-emoji" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></div>
+          <h4>Enter Data</h4>
+          <p>Fill invoice or shipment details.</p>
+        </div>
+      </div>
+
+      <div class="col-auto how-connector d-none d-md-flex" aria-hidden="true">
+        <i class="bi bi-arrow-right"></i>
+      </div>
+
+      <div class="col-6 col-md">
+        <div class="how-card h-100">
+          <div class="how-emoji" aria-hidden="true"><i class="bi bi-cpu"></i></div>
+          <h4>AI Analysis</h4>
+          <p>Machine Learning processes the input.</p>
+        </div>
+      </div>
+
+      <div class="col-auto how-connector d-none d-md-flex" aria-hidden="true">
+        <i class="bi bi-arrow-right"></i>
+      </div>
+
+      <div class="col-6 col-md">
+        <div class="how-card h-100">
+          <div class="how-emoji" aria-hidden="true"><i class="bi bi-bar-chart-line"></i></div>
+          <h4>Prediction</h4>
+          <p>Generate the prediction instantly.</p>
+        </div>
+      </div>
+
+      <div class="col-auto how-connector d-none d-md-flex" aria-hidden="true">
+        <i class="bi bi-arrow-right"></i>
+      </div>
+
+      <div class="col-6 col-md">
+        <div class="how-card h-100">
+          <div class="how-emoji" aria-hidden="true"><i class="bi bi-check2-circle"></i></div>
+          <h4>Business Decision</h4>
+          <p>Use the prediction to support decisions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-2" id="about-project">
+  <div class="section-header">
+    <h3>About Project</h3>
+    <p>Built for finance and logistics decision support.</p>
+  </div>
+  <div class="about-panel">
+    <p class="about-lead mb-0">
+      This portal helps finance and logistics teams predict freight costs and identify invoices that require manual review using Machine Learning. It reduces manual work, improves accuracy, and supports faster business decisions.
+    </p>
+  </div>
+</section>
+{% endblock %}

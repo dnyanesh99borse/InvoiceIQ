@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Freight Cost Prediction | AI Invoice Intelligence Portal{% endblock %}
+{% block page_heading %}Freight Cost Prediction{% endblock %}
+{% block page_subheading %}Estimate freight charges from invoice amount{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-10 col-xl-9">
+    <div class="panel-card prediction-focus">
+      <div class="panel-header">
+        <div>
+          <h3>Prediction Form</h3>
+          <p>Provide the invoice amount to estimate freight cost.</p>
+        </div>
+      </div>
+
+      <form method="POST" action="{{ url_for('freight') }}" class="prediction-form" id="freightForm" novalidate>
+        <div class="row g-3">
+          {% for field in fields %}
+          <div class="col-12">
+            <label class="form-label" for="{{ field.name }}">{{ field.label }}</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text">$</span>
+              <input
+                type="number"
+                step="{{ field.step }}"
+                min="0"
+                class="form-control"
+                id="{{ field.name }}"
+                name="{{ field.name }}"
+                value="{{ form_values.get(field.name, '') }}"
+                placeholder="e.g. 18500"
+                required
+              >
+            </div>
+            <div class="form-text">{{ field.help }}</div>
+            <div class="invalid-feedback">Please enter a valid non-negative amount.</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="form-actions mt-4">
+          <button type="submit" class="btn btn-primary btn-predict">
+            <i class="bi bi-calculator me-2"></i>Estimate Freight
+          </button>
+          <button type="reset" class="btn btn-outline-secondary" id="resetFreightForm">
+            <i class="bi bi-arrow-counterclockwise me-2"></i>Reset
+          </button>
+          <a href="{{ url_for('home') }}" class="btn btn-link">
+            <i class="bi bi-arrow-left me-1"></i>Back
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

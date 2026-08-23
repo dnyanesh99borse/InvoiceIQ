@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Invoice Manual Approval | AI Invoice Intelligence Portal{% endblock %}
+{% block page_heading %}Invoice Manual Approval Prediction{% endblock %}
+{% block page_subheading %}Flag high-risk vendor invoices for manual review{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-10 col-xl-9">
+    <div class="panel-card prediction-focus">
+      <div class="panel-header">
+        <div>
+          <h3>Prediction Form</h3>
+          <p>Enter invoice and purchase-order details to get a recommendation.</p>
+        </div>
+      </div>
+
+      <form method="POST" action="{{ url_for('invoice') }}" class="prediction-form" id="invoiceForm" novalidate>
+        <div class="row g-3">
+          {% for field in fields %}
+          <div class="col-md-6">
+            <label class="form-label" for="{{ field.name }}">{{ field.label }}</label>
+            <input
+              type="number"
+              step="{{ field.step }}"
+              class="form-control"
+              id="{{ field.name }}"
+              name="{{ field.name }}"
+              value="{{ form_values.get(field.name, '') }}"
+              placeholder="Enter {{ field.label|lower }}"
+              required
+            >
+            <div class="form-text">{{ field.help }}</div>
+            <div class="invalid-feedback">Please enter a valid number.</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="form-actions mt-4">
+          <button type="submit" class="btn btn-primary btn-predict">
+            <i class="bi bi-magic me-2"></i>Predict Flag
+          </button>
+          <button type="reset" class="btn btn-outline-secondary" id="resetInvoiceForm">
+            <i class="bi bi-arrow-counterclockwise me-2"></i>Reset
+          </button>
+          <a href="{{ url_for('home') }}" class="btn btn-link">
+            <i class="bi bi-arrow-left me-1"></i>Back
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

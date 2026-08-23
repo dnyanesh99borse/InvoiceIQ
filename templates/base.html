@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Invoice Intelligence Portal{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile top bar -->
+    <header class="mobile-topbar d-lg-none">
+      <button class="btn btn-icon" type="button" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i class="bi bi-list"></i>
+      </button>
+      <span class="mobile-brand">AI Invoice Intelligence Portal</span>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark"><i class="bi bi-graph-up-arrow"></i></div>
+        <div>
+          <div class="brand-title">AI Invoice</div>
+          <div class="brand-sub">Intelligence Portal</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}">
+          <i class="bi bi-grid-1x2"></i> Model Selection
+        </a>
+        <a class="nav-link {% if active_page == 'business' %}active{% endif %}" href="{{ url_for('business_impact') }}">
+          <i class="bi bi-bar-chart-line"></i> Business Impact
+        </a>
+
+        <div class="nav-section-label">Prediction Modules</div>
+        <a class="nav-link {% if active_page == 'freight' %}active{% endif %}" href="{{ url_for('freight') }}">
+          <i class="bi bi-truck"></i> Freight Cost Prediction
+        </a>
+        <a class="nav-link {% if active_page == 'invoice' %}active{% endif %}" href="{{ url_for('invoice') }}">
+          <i class="bi bi-receipt-cutoff"></i> Invoice Manual Approval
+        </a>
+
+        <div class="nav-section-label">Information</div>
+        <a class="nav-link {% if active_page == 'about' %}active{% endif %}" href="{{ url_for('about') }}">
+          <i class="bi bi-info-circle"></i> About Project
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Ready to Predict
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay d-lg-none" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <div class="top-navbar">
+        <div>
+          <h1 class="page-heading">{% block page_heading %}Dashboard{% endblock %}</h1>
+          <p class="page-subheading mb-0">{% block page_subheading %}AI-Driven Logistics Intelligence{% endblock %}</p>
+        </div>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-{% if category == 'danger' %}exclamation-triangle{% elif category == 'success' %}check-circle{% else %}info-circle{% endif %} me-2"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <p class="footer-portal">AI Invoice Intelligence Portal</p>
+          <p class="footer-name">Developed by Sumit Mali</p>
+          <p class="footer-copy">&copy; 2026 All Rights Reserved</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="spinner-panel">
+      <div class="spinner-border text-light" role="status"></div>
+      <p class="mb-0 mt-3">Generating prediction…</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% if scroll_to %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var target = document.getElementById('{{ scroll_to }}');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  </script>
+  {% endif %}
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

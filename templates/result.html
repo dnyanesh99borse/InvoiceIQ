@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result | AI Invoice Intelligence Portal{% endblock %}
+{% block page_heading %}Prediction Result{% endblock %}
+{% block page_subheading %}
+  {% if result.module == 'freight' %}Freight Cost Prediction{% else %}Invoice Manual Approval Prediction{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row g-4 justify-content-center">
+  <div class="col-lg-8">
+    {% if result.module == 'invoice' %}
+    <div class="result-card {% if result.flagged %}result-flagged{% else %}result-clear{% endif %}">
+      <div class="result-status">
+        <div class="result-icon">
+          {% if result.flagged %}
+          <i class="bi bi-flag-fill"></i>
+          {% else %}
+          <i class="bi bi-check2-circle"></i>
+          {% endif %}
+        </div>
+        <div>
+          <p class="result-kicker">Prediction</p>
+          <h2>{{ result.label }}</h2>
+          <p class="result-message">{{ result.message }}</p>
+        </div>
+      </div>
+
+      <div class="result-metrics">
+        <div class="result-metric">
+          <span class="label">Confidence Score</span>
+          <span class="value">{{ result.confidence }}%</span>
+          <div class="progress confidence-bar" role="progressbar" aria-valuenow="{{ result.confidence }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: {{ result.confidence }}%"></div>
+          </div>
+        </div>
+        <div class="result-metric">
+          <span class="label">P(No Flag)</span>
+          <span class="value">{{ result.probability_no_flag }}%</span>
+        </div>
+        <div class="result-metric">
+          <span class="label">P(Flag)</span>
+          <span class="value">{{ result.probability_flag }}%</span>
+        </div>
+      </div>
+
+      <div class="alert alert-success border-0 mt-3 mb-0">
+        <i class="bi bi-check-circle me-2"></i>Prediction completed successfully.
+      </div>
+    </div>
+    {% else %}
+    <div class="result-card result-freight">
+      <div class="result-status">
+        <div class="result-icon">
+          <i class="bi bi-truck"></i>
+        </div>
+        <div>
+          <p class="result-kicker">Estimated Freight Cost</p>
+          <h2 class="freight-amount">{{ result.freight_cost_formatted }}</h2>
+          <p class="result-message">{{ result.message }}</p>
+        </div>
+      </div>
+
+      <div class="result-metrics">
+        <div class="result-metric">
+          <span class="label">Currency</span>
+          <span class="value">{{ result.currency }}</span>
+        </div>
+        <div class="result-metric">
+          <span class="label">Invoice Amount</span>
+          <span class="value">${{ '%.2f'|format(result.inputs.Dollars) }}</span>
+        </div>
+        <div class="result-metric">
+          <span class="label">Formatted Estimate</span>
+          <span class="value">{{ result.freight_cost_formatted }} {{ result.currency }}</span>
+        </div>
+      </div>
+
+      <div class="alert alert-success border-0 mt-3 mb-0">
+        <i class="bi bi-check-circle me-2"></i>Freight estimate generated successfully.
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="panel-card mt-4">
+      <h3 class="mb-3">Input Summary</h3>
+      <div class="table-responsive">
+        <table class="table input-summary-table mb-0">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="text-end">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for key, value in result.inputs.items() %}
+            <tr>
+              <td>{{ key }}</td>
+              <td class="text-end">{{ '%.2f'|format(value) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="form-actions mt-4">
+      <a href="{{ back_url }}" class="btn btn-primary">
+        <i class="bi bi-arrow-repeat me-2"></i>New Prediction
+      </a>
+      <a href="{{ back_url }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>{{ back_label }}
+      </a>
+      <a href="{{ url_for('home') }}" class="btn btn-link">Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
